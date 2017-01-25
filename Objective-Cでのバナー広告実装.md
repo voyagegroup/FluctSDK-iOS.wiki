@@ -89,8 +89,9 @@ FSSBannerView *bannerView = [[FSSBannerView alloc] initWithFrame:CGRectMake(0, 0
 
 ## UITabBarController 及び UINavigationController のView にバナー広告を表示する場合
 
-UITabBarController 及び UINavigationController のView に直接バナー広告を表示する際は、
-UIViewController で表示する処理に加えて、下記のように setRootViewController メソッドを呼んでください
+UINavigationControllerもしくはUITabViewControllerのviewに直接`addSubview`する場合は、<br>
+UIViewController で表示する処理に加えて、下記のように `setRootViewController` メソッドを呼び出してください。<br>
+上記以外の条件においてバナー広告を表示する場合は、 `setRootViewController` メソッドを呼び出す必要はありません。
 
 ```objc
 #import "TabBarController.h"
@@ -109,6 +110,60 @@ UIViewController で表示する処理に加えて、下記のように setRootV
 
 @end
 ```
+
+## UITableViewCellにバナー広告を表示する場合
+
+UITableViewCellにバナー広告を表示する場合、Cellの再利用時において広告の更新が行われません。<br>
+Cellの再利用時に広告を更新したい場合、もしくは別のメディアIDを設定したい場合は `refreshBanner` メソッドを呼び出してください。<br>
+
+```objc
+#import "BannerTableViewCell.h"
+#import "BannerTableViewController.h"
+@import FluctSDK;
+
+@interface BannerTableViewController ()
+@end
+
+@implementation BannerTableViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    self.tableView.estimatedRowHeight = 70;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView
+ numberOfRowsInSection:(NSInteger)section {
+    return 30;
+}
+
+- (BannerTableViewCell *)tableView:(UITableView *)tableView
+             cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+
+    // UITableViewCellのサブクラスBannerTableViewCellにFSSBannerViewのプロパティ(banner)を設定しています
+    BannerTableViewCell *cell = [[BannerTableViewCell alloc] init];
+
+    if (indexPath.row == 0) {
+        cell = [tableView dequeueReusableCellWithIdentifier:@"banner"];
+        [cell.banner setMediaID:(@"0000005617")];
+    } else if (indexPath.row == 15) {
+        // 再利用時に広告を更新する場合
+        // ※ 広告の更新を行うごとに広告のインプレッションが発生します
+        cell = [tableView dequeueReusableCellWithIdentifier:@"banner"];
+        [cell.banner refreshBanner];
+    } else if (indexPath.row == 29) {
+        // 再利用時にメディアIDを変更する場合
+        cell = [tableView dequeueReusableCellWithIdentifier:@"banner"];
+        [cell.banner setMediaID:(@"0000005732")]; // 変更対象のメディアIDを設定してください
+        [cell.banner refreshBanner];
+    } else {
+        cell = [tableView dequeueReusableCellWithIdentifier:@"other"];
+    }
+
+    return cell;
+}
+@end
+```
+
 
 ## バナー広告を画面サイズに合わせて拡大し広告表示　（拡大バナー）
 

@@ -14,10 +14,10 @@ import FluctSDK
 class BannerViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-       
+
         // 拡大させず指定したサイズ（320×50）で表示する場合, sizeAdjustをfalseに設定しFSSBannerView を生成します
         // 下記のサンプルコードではsizeAdjustを明示的にtrueにしていますが、指定しない場合でもデフォルトでtrueになります
-        let bannerView = FSSBannerView.init(frame: CGRectMake(0, 0, 320, 50), sizeAdjust: true)
+        let bannerView = FSSBannerView.init(frame: CGRect(x: 0, y: 0, width: 320, height: 50), sizeAdjust: true)
         // FSSBannerView.setMediaID() を使用しメディアIDを設定します
         bannerView.setMediaID("0000005617")
         // self.viewに追加します
@@ -32,7 +32,7 @@ class BannerViewController: UIViewController {
 広告サイズ変更（ビッグバナー用）サンプルコード
 
 ```swift
-let bannerView = FSSBannerView.init(frame: CGRectMake(0, 0, 320, 100))
+let bannerView = FSSBannerView.init(frame: CGRect(x: 0, y: 0, width: 320, height: 100))
 bannerView.setMediaID("0000005618")
 self.view.addSubview(bannerView)
 ```
@@ -50,8 +50,8 @@ class BannerViewController: UIViewController, FSSBannerViewDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-       
-        let bannerView = FSSBannerView.init(frame: CGRectMake(0, 0, 320, 50))
+
+        let bannerView = FSSBannerView.init(frame: CGRect(x: 0, y: 0, width: 320, height: 50))
         bannerView.setMediaID("0000005617")
         // delegateを設定します
         bannerView.delegate = self
@@ -59,7 +59,7 @@ class BannerViewController: UIViewController, FSSBannerViewDelegate {
     }
 
     // 下記のメソッドが呼ばれます。引数callbackTypeはFSSBannerViewCallbackTypeを参照してください
-    func bannerView(bannerView: FSSBannerView!, callbackType: FSSBannerViewCallbackType) {
+    func bannerView(_ bannerView: FSSBannerView, callbackType: FSSBannerViewCallbackType) {
         print(callbackType)
     }
 }
@@ -71,20 +71,20 @@ class BannerViewController: UIViewController, FSSBannerViewDelegate {
 
 | enum | enum string               | 詳細情報 |
 |:----:|:--------------------------|:---------|
-| 0    | FSSBannerViewCallbackTypeLoad           | 広告ロードの際に通知されます。|
-| 1    | FSSBannerViewCallbackTypeTap            | 広告がタップされた際に通知されます。|
-| 2    | FSSBannerViewCallbackTypeOffline        | 広告表示の際に圏外状態の際に通知されます。|
-| 3    | FSSBannerViewCallbackTypeMediaIdError   | 設定されている**メディアID**が不正な際に通知されます。|
-| 4    | FSSBannerViewCallbackTypeNoConfig       | 広告情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
-| 5    | FSSBannerViewCallbackTypeGetConfigError | 広告設定情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
-| 100  | FSSBannerViewCallbackTypeOtherError     | 上記以外のエラーの際に通知されます。|
+| 0    | load           | 広告ロードの際に通知されます。|
+| 1    | tap            | 広告がタップされた際に通知されます。|
+| 2    | offline        | 広告表示の際に圏外状態の際に通知されます。|
+| 3    | mediaIdError   | 設定されている**メディアID**が不正な際に通知されます。|
+| 4    | noConfig       | 広告情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
+| 5    | getConfigError | 広告設定情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
+| 100  | otherError     | 上記以外のエラーの際に通知されます。|
 
 
 ## UITabBarController及びUINavigationControllerのViewにバナー広告を表示する場合
 
-UITabBarController及びUINavigationControllerのViewに直接バナー広告を表示する際は、<br>
-UIViewControllerで表示する処理に加えて、下記のように `setRootViewController` メソッドを呼んでください
-
+UINavigationControllerもしくはUITabViewControllerのviewに直接`addSubview`する場合は、<br>
+UIViewController で表示する処理に加えて、下記のように `setRootViewController` メソッドを呼び出してください。<br>
+上記以外の条件においてバナー広告を表示する場合は、 `setRootViewController` メソッドを呼び出す必要はありません。
 
 ```swift
 import UIKit
@@ -94,11 +94,58 @@ class TabBarController: UITabBarController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let bannerView = FSSBannerView.init(frame: CGRectMake(0, 0, 320, 50))
+        let bannerView = FSSBannerView.init(frame: CGRect(x: 0, y: 0, width: 320, height: 50))
         bannerView.setMediaID("0000005617")
         // 追加分
         bannerView.setRootViewController(self)
         self.view.addSubview(bannerView)
+    }
+}
+```
+
+## UITableViewCellにバナー広告を表示する場合
+
+UITableViewCellにバナー広告を表示する場合、Cellの再利用時において広告の更新が行われません。<br>
+Cellの再利用時に広告を更新したい場合、もしくは別のメディアIDを設定したい場合は `refreshBanner` メソッドを呼び出してください。<br>
+
+```swift
+import UIKit
+import FluctSDK
+
+class BannerTableViewController: UITableViewController {
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        self.tableView.estimatedRowHeight = 70
+    }
+
+    override func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return 30
+    }
+
+    override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> BannerTableViewCell {
+
+        // UITableViewCellのサブクラスBannerTableViewCellにFSSBannerViewのプロパティ(banner)を設定しています
+        var cell: BannerTableViewCell!
+
+        if (indexPath.row == 0) {
+            cell = tableView.dequeueReusableCell(withIdentifier: "banner", for: indexPath) as! BannerTableViewCell
+            cell.banner.setMediaID("0000005617")
+        } else if (indexPath.row == 15) {
+            // 再利用時に広告を更新する場合
+            // ※ 広告の更新を行うごとに広告のインプレッションが発生します
+            cell = tableView.dequeueReusableCell(withIdentifier: "banner", for: indexPath) as! BannerTableViewCell
+            cell.banner.refreshBanner()
+        } else if (indexPath.row == 29) {
+            // 再利用時にメディアIDを変更する場合
+            cell = tableView.dequeueReusableCell(withIdentifier: "banner", for: indexPath) as! BannerTableViewCell
+            cell.banner.setMediaID("0000005732") // 変更対象のメディアIDを設定してください
+            cell.banner.refreshBanner()
+        } else {
+            cell = tableView.dequeueReusableCell(withIdentifier: "other", for: indexPath) as! BannerTableViewCell
+        }
+
+        return cell
     }
 }
 ```
@@ -163,7 +210,7 @@ class ManyBannerViewController: UIViewController, FSSBannerViewDelegate {
     override func viewDidLoad() {
         super.viewDidLoad()
         // FSSBannerViewを生成します
-        let bannerView = FSSBannerView.init(frame: CGRectMake(0, 0, 320, 50))
+        let bannerView = FSSBannerView.init(frame: CGRect(x: 0, y: 0, width: 320, height: 50))
         bannerView.delegate = self
         // FSSBannerView.setMediaID() を使用しメディアIDを設定します
         bannerView.setMediaID("0000005617")
