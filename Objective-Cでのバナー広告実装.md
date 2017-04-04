@@ -84,6 +84,8 @@ FSSBannerView *bannerView = [[FSSBannerView alloc] initWithFrame:CGRectMake(0, 0
 | 3    | FSSBannerViewCallbackTypeMediaIdError   | 設定されている**メディアID**が不正な際に通知されます。|
 | 4    | FSSBannerViewCallbackTypeNoConfig       | 広告情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
 | 5    | FSSBannerViewCallbackTypeGetConfigError | 広告設定情報が取得できなかった際に通知されます。<br>設定している**メディアID**を再度ご確認ください。|
+| 6    | FSSBannerViewCallbackTypeNoAd           | 広告在庫がない場合に通知されます。|
+| 7    | FSSBannerViewCallbackTypeLoadFinish     | 広告情報の読み込みが完了した際に通知されます。|
 | 100  | FSSBannerViewCallbackTypeOtherError     | 上記以外のエラーの際に通知されます。|
 
 

@@ -16,7 +16,7 @@ FluctSDKでは下記情報を取得し、アプリ利用者に適切な広告を
 
 |   |               取得情報                |  備考 |
 |:-:|:--------------------------------------| --------------- |
-| 1 | OSのメジャーバージョン                | OSバージョン6.1.2 の場合、`6`
+| 1 | OSのメジャーバージョン                | OSバージョン10.2.1 の場合、`10`
 | 2 | Bundle Identifier                     | アプリ固有の識別子 `例： jp.fluct.SampleApp-Swift`
 | 3 | IDFA (Identification For Advertisers) | 弊社でのIDFAの取り扱いは[プライバシーポリシー](https://corp.fluct.jp/privacy/ads.php)を参照してください
 | 4 | キャリア情報                          | mobileCountryCode-mobileNetworkCode<br> `例 : 440-20`
