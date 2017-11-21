@@ -225,7 +225,7 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 
 ### 配信オプションの設定方法
 
-* GitHubのFluctSDK-iOSリポジトリから [FluctSDK-info.plist]() をダウンロードして下さい
+* FluctSDK-iOSリポジトリのReleasesから [FluctSDK-info.plist](https://github.com/voyagegroup/FluctSDK-iOS/releases/lateste) をダウンロードして下さい
 * ダウンロードしたFluctSDK-info.plistは `Copy Bundle Resources` に追加してください
 
 <div align="center">
