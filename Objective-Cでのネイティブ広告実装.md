@@ -9,7 +9,7 @@ fluctのネイティブ広告は、SSP側でデザインを制作する仕様と
 
 ### 対応バージョン
 
-* FluctSDK `4.6.0` 以降<br>
+* FluctSDK `4.6.0` 以降
 * iOS `7.0` 以降
 
 ## 実装方法
@@ -104,25 +104,29 @@ Errorの詳細は`FSSErrorType`から取得できます
 
 ## UITableViewCellにネイティブ広告を表示
 
-UITableViewCellにネイティブ広告を表示する場合, `FSSNativeTableViewCell` を利用すると<br>
-cellの再利用時に広告を更新します
+UITableViewCellにネイティブ広告を表示する場合, `FSSNativeTableViewCell` を利用すると、<br>
+`FSSNativeTableViewCell.contentView` のサイズに広告（ `FSSNatvieView` ）が表示されます。<br>
+`FSSNativeTableViewCell.contentView` にaddSubViewされた `FSSNativeView` には下記の制約が設定されています。<br>
+
+* FSSNativeView.top == FSSNativeTableViewCell.ContentView.top
+* FSSNativeView.bottom == FSSNativeTableViewCell.ContentView.bottom
+* FSSNativeView.right == FSSNativeTableViewCell.ContentView.right
+* FSSNativeView.left == FSSNativeTableViewCell.ContentView.left
+
+Storyboardで設定したcellをreuseする場合は, UITableViewCellのCustom Classを `FSSNativeTableViewCell` に設定し,
+reuseIdentifierを設定して下さい。
+
+![native-class](img/native-custom-cell.png)
 
 ```objc
-#import "BannerTableViewController.h"
+#import "NativeTableViewController.h"
 @import FluctSDK;
-
-@interface BannerTableViewController ()
-// ネイティブ広告表示用のCustom Cellをプロパティとして宣言
-@propety (nonatomic) FSSNativeTableViewCell *cell;
-@end
 
 @implementation NativeTableViewController
 
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.tableView.estimatedRowHeight = 50;
-    // storyboardで reuse identifierを設定しない場合に設定
-    // [self.tableView registerClass:FSSNativeTableViewCell.class forCellReuseIdentifier:@"test"];
 }
 
 - (NSInteger)tableView:(UITableView *)tableView
@@ -133,18 +137,15 @@ cellの再利用時に広告を更新します
 - (BannerTableViewCell *)tableView:(UITableView *)tableView
              cellForRowAtIndexPath:(NSIndexPath *)indexPath {
 
-    if (indexPath.row == 0) {
-        self.cell = [tableView dequeueReusableCellWithIdentifier:@"native" forIndexPath:indexPath];
-        [self.cell loadAdWithGroupID:@"1000076934" unitID:@"1000115021"];
-    } else if (indexPath.row == 20) {
-        // ※広告の更新を行うため広告のインプレッションが発生します
-        self.cell = [tableView dequeueReusableCellWithIdentifier:@"native" forIndexPath:indexPath];
-        [self.cell loadAdWithGroupID:@"1000076934" unitID:@"1000115021"];
+    if (indexPath.row % 20 == 0) {
+        FSSNativeTableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"native" forIndexPath:indexPath];
+        [cell loadAdWithGroupID:@"1000076934" unitID:@"1000115021"];
+        return cell;
+
     } else {
         UITableViewCell *otherCell = [tableView dequeueReusableCellWithIdentifier:@"other"];
         return otherCell;
     }
-    return self.cell;
 }
 
 @end

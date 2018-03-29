@@ -14,13 +14,9 @@
   * iOS8.1以降
 * UnityAds
 
-<br>
-
 ## SDKのインストール手順
 
 [動画リワード広告の導入方法](動画リワード広告の導入方法)を参照してください
-
-<br>
 
 ## 実装方法
 
@@ -34,34 +30,30 @@
 
 ```objc
 FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
-
-// fluct_userという文字列を sha256 ハッシュ関数にかけた結果の
-// e313cbbd0628f189fc60ced535b64c92726f3f8d1dd2e04aa20847ff332c8278 という文字列が
-// fluctのサーバに送信されます
-targeting.userID = @"fluct_user";
+targeting.userID = @"APP_USER_ID";
 
 // targeting パラメータの設定は任意で、頂いたお問合わせの調査等で利用します。
-[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"YOUR_GROUP_ID" unitId:@"YOUR_UNIT_ID" targeting:targeting];
+[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 ##### loadRewardedVideoWithGroupIdメソッドの targeting パラメータについて
 
-ユーザIDがセットされた `targeting` オブジェクトを `loadRewardedVideoWithGroupId` にセットすることで、<br>
-fluctの広告ログにユーザIDのハッシュ値が一定期間保持されます。<br>
-fluctへのお問い合わせ時に、ユーザIDあるいはユーザIDのハッシュ値をお渡しいただくことで、<br>
+アプリのユーザIDがセットされた `targeting` オブジェクトを `loadRewardedVideoWithGroupId` にセットすることで、<br>
+fluctの広告ログにアプリのユーザIDのハッシュ値が一定期間保持されます。<br>
+fluctへのお問い合わせ時に、アプリのユーザIDあるいはアプリのユーザIDのハッシュ値をお渡しいただくことで、<br>
 ユーザIDに紐付いたログの調査が可能となります。
 
-##### 利用例
+##### 利用イメージ
 
-特定のユーザがアプリ内の報酬（リワード）を取得するために、動画リワード広告を視聴完了したが報酬が付与されなかった時など
-
-<br>
+<div align="center">
+<img src="img/RewardedVideo/fluct-support-from-userid.png" />
+</div>
 
 #### 広告表示（再生）
 
 ```objc
-if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"YOUR_GROUP_ID" unitId:@"YOUR_UNIT_ID"]) {
-    [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"YOUR_GROUP_ID" unitId:@"YOUR_UNIT_ID" fromViewController:self];
+if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
+    [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
 }
 ```
 
@@ -87,14 +79,14 @@ if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"YOUR_GROUP_ID"
     // 動画リワード広告の読み込み
    FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
     targeting.userID = @"fluct_user";
-    [[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:YOUR_GROUP_ID unitId:YOUR_UNIT_ID targeting:targeting];
+    [[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:1000085420 unitId:1000127865 targeting:targeting];
 }
 
 - (IBAction)didTouchShowAd:(id)sender {
     // 動画リワード広告が表示可能か確認
-    if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"YOUR_GROUP_ID" unitId:@"YOUR_UNIT_ID"]) {
+    if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
         // 動画リワード広告の表示
-        [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"YOUR_GROUP_ID" unitId:@"YOUR_UNIT_ID" fromViewController:self];
+        [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
     }
 }
 
@@ -193,8 +185,6 @@ if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"YOUR_GROUP_ID"
 - (void)rewardedVideoShouldRewardForGroupID:(NSString *)groupId unitId:(NSString *)unitId;
 ```
 
-<br>
-
 ## エラーコードについて
 
 Errorの詳細は`FSSRewardedVideoErrorCode`から確認できます<br>
@@ -212,8 +202,6 @@ Errorは`rewardedVideoDidFailToLoadForGroupId:` , `rewardedVideoDidFailToPlayFor
 | -1007 | FSSRewardedVideoAdErrorWrongConfiguration     | FluctSDK-info.plistで全てのアドネットワークが広告配信停止設定になっているか、広告枠の設定に問題があり広告配信出来ない時に通知されます。|
 | -1008 | FSSRewardedVideoAdErrorNotConnectedToInternet | 広告リクエスト時にインターネットに接続されていなかった場合に通知されます。|
 | -1    | Unknown                                       | 上記以外のエラー時に通知されます。|
-
-<br>
 
 ## 配信オプションについて
 
@@ -241,8 +229,6 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 `FluctSDK-info.plist` の `TestMode` を`YES` にすることでテストモードがONになります<br>
 （本番リリース時にはテストモードをOFFに設定してください）
 
-<br>
-
 ## デバッグモードについて
 
 デバッグモードをONにすることで、詳細なログを出力することが出来ます
@@ -251,8 +237,6 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 
 `FluctSDK-info.plist` の `DebugMode` を`YES` にすることでデバッグモードがONになります<br>
 （本番リリース時にはデバッグモードをOFFに設定してください）
-
-<br>
 
 ### テストモード / デバッグモード対応アドネットワーク
 
@@ -263,8 +247,6 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 | nend             | -            | -
 | UnityAds         | ◯            | ◯
 
-<br>
-
 ## アドネットワークの選択的配信について
 
 動画リワード広告を配信するアドネットワークを制限することが出来ます
@@ -272,8 +254,6 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 ### 設定方法
 
 `FluctSDK-info.plist` の `ActiveAdnetworks` にあるアドネットワークを `NO` にすることで、 `NO` に設定されたアドネットワークからは配信されないようになります。全てのアドネットワークが `NO` に設定されている場合は広告表示不可となり、`rewardedVideoDidFailToLoadForGroupID` コールバックメソッドが通知され、errorには `WrongConfiguration` が返ってきます
-
-<br>
 
 ## FluctSDK-info.plistの設定例
 
