@@ -199,6 +199,38 @@ Errorは`rewardedVideoDidFailToLoadForGroupId:` , `rewardedVideoDidFailToPlayFor
 | -1008 | NotConnectedToInternet | 広告リクエスト時にインターネットに接続されていなかった場合に通知されます。|
 | -1    | Unknown                | 上記以外のエラー時に通知されます。|
 
+## ターゲティングについて
+FluctSDKではユーザーの属性をターゲティングに利用することができます。
+
+### 性別
+```swift
+let targeting = FSSAdRequestTargeting()
+targeting.gender = .female
+```
+
+#### FSSGender
+
+| enum  | enum string                               | 詳細情報 |
+|:-----:|:------------------------------------------|:---------|
+| 0 | unknown                | 不明
+| 1 | male                   | 男性
+| 2 | female                 | 女性
+
+### 生年月日/年齢
+```swift
+let targeting = FSSAdRequestTargeting()
+
+//ageまたはbirthdayを設定してください。
+targeting.age = 30
+
+var components = DateComponents()
+components.month = 1
+components.day = 1
+components.year = 1988
+targeting.birthday = Calendar.current.date(from: components)
+
+```
+
 ## 配信オプションについて
 
 FluctSDKでは動画リワード広告の配信において下記のオプションを設定できます。
@@ -262,5 +294,3 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 <div align="center">
 <img src="img/RewardedVideo/FluctSDK-info-plist-example.png" />
 </div>
-
-
