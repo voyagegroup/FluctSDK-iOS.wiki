@@ -10,9 +10,11 @@
 
 * AppLovin
 * maio
+  * iOS8.0以降
 * nend
   * iOS8.1以降
 * UnityAds
+* Tapjoy
 
 ## SDKのインストール手順
 
@@ -278,6 +280,7 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 | maio             | ◯            | -
 | nend             | -            | -
 | UnityAds         | ◯            | ◯
+| Tapjoy           | -            | ◯
 
 ## アドネットワークの選択的配信について
 
