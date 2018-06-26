@@ -15,6 +15,8 @@
   * iOS8.1以降
 * UnityAds
 * Tapjoy
+* AdColony
+  * iOS8.0以降
 
 ## SDKのインストール手順
 
@@ -281,6 +283,7 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 | nend             | -            | -
 | UnityAds         | ◯            | ◯
 | Tapjoy           | -            | ◯
+| AdColony         | ◯            | ◯
 
 ## アドネットワークの選択的配信について
 
