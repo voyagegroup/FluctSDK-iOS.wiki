@@ -1,22 +1,19 @@
 ## 動画リワード広告表示
-動画リワード広告を表示します<br>
+動画リワード広告を表示します
 
 ### 対応バージョン
 
-* FluctSDK `4.7.0` 以降<br>
-* iOS `7.0` 以降
+* FluctSDK `4.7.0` 以降
 
 ### 接続アドネットワーク
 
 * AppLovin
 * maio
-  * iOS8.0以降
 * nend
   * iOS8.1以降
 * UnityAds
 * Tapjoy
 * AdColony
-  * iOS8.0以降
 
 ## SDKのインストール手順
 
@@ -214,6 +211,8 @@ FluctSDKではユーザーの属性をターゲティングに利用すること
 ```objc
 FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
 targeting.gender = FSSGenderMale;
+
+[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 #### FSSGender
@@ -237,6 +236,7 @@ components.month = 1;
 components.day = 1;
 targeting.birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian] dateFromComponents:components];
 
+[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 ## 配信オプションについて

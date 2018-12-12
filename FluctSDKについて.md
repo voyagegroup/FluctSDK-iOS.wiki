@@ -3,13 +3,12 @@
 ### 動作開発環境
 
 * 対象OS
-  * iOS7.0以上
+  * iOS8.0以上
 
 ### パッケージ内容
 ```
 ├── FluctSDK
-│   ├── FluctSDK.framework （FluctSDK本体）
-│   └── GSMMovieResources.bundle （リソースファイル）
+│   └── FluctSDK.framework （FluctSDK本体）
 ├── LICENSE （SDKのライセンス）
 ├── README.md （SDKの更新情報）
 └── SampleApp （FluctSDKサンプルプロジェクト）
@@ -82,4 +81,3 @@ Webで一般的なバナー型の広告を表示します。
 ### 動画リワード広告について
 
 アプリ内で使用可能なアイテムやポイントをユーザーに付与する代わりに、約15〜30秒の動画広告を表示します。
-
