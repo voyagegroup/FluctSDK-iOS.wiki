@@ -14,6 +14,7 @@
 * UnityAds
 * Tapjoy
 * AdColony
+* AdCorsa
 
 ## SDKのインストール手順
 
@@ -280,6 +281,7 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 | Unity Ads        | ◯           | ◯             |
 | Tapjoy           | -            | ◯             |
 | AdColony         | ◯           | ◯             |
+| AdCorsa             | -            | -              |
 
 ## アドネットワークの選択的配信について
 
