@@ -10,7 +10,6 @@
 * AppLovin
 * maio
 * nend
-  * iOS8.1以降
 * UnityAds
 * Tapjoy
 * AdColony
@@ -25,7 +24,7 @@
 #### 初期化及びデリゲート設定
 
 ```objc
-[FSSRewardedVideo setDelegate:self];
+FSSRewardedVideo.sharedInstance.delegate = self;
 ```
 
 #### 広告読み込み
@@ -35,7 +34,7 @@ FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
 targeting.userID = @"APP_USER_ID";
 
 // targeting パラメータの設定は任意で、頂いたお問合わせの調査等で利用します。
-[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
+[FSSRewardedVideo.sharedInstance loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 ##### loadRewardedVideoWithGroupIdメソッドの targeting パラメータについて
@@ -54,8 +53,8 @@ fluctへのお問い合わせ時に、アプリのユーザIDあるいはアプ�
 #### 広告表示（再生）
 
 ```objc
-if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
-    [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
+if ([FSSRewardedVideo.sharedInstance hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
+    [FSSRewardedVideo.sharedInstance presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
 }
 ```
 
@@ -74,21 +73,21 @@ if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" un
 - (void)viewDidLoad {
     [super viewDidLoad];
     // デリゲート設定
-    [FSSRewardedVideo setDelegate:self];
+    FSSRewardedVideo.sharedInstance.delegate = self;
 }
 
 - (IBAction)didTouchLoadAd:(id)sender {
     // 動画リワード広告の読み込み
-   FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
+    FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
     targeting.userID = @"fluct_user";
-    [[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:1000085420 unitId:1000127865 targeting:targeting];
+    [FSSRewardedVideo.sharedInstance loadRewardedVideoWithGroupId:1000085420 unitId:1000127865 targeting:targeting];
 }
 
 - (IBAction)didTouchShowAd:(id)sender {
     // 動画リワード広告が表示可能か確認
-    if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
+    if ([FSSRewardedVideo.sharedInstance hasAdAvailableForGroupId:@"1000085420" unitId:@"1000127865"]) {
         // 動画リワード広告の表示
-        [[FSSRewardedVideo sharedInstance] presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
+        [FSSRewardedVideo.sharedInstance presentRewardedVideoAdForGroupId:@"1000085420" unitId:@"1000127865" fromViewController:self];
     }
 }
 
@@ -192,18 +191,18 @@ if ([[FSSRewardedVideo sharedInstance] hasAdAvailableForGroupId:@"1000085420" un
 Errorの詳細は`FSSRewardedVideoErrorCode`から確認できます<br>
 Errorは`rewardedVideoDidFailToLoadForGroupId:` , `rewardedVideoDidFailToPlayForGroupId:` で通知されます
 
-| enum  | enum string                               | 詳細情報 |
-|:-----:|:------------------------------------------|:---------|
-| -1000 | FSSRewardedVideoAdErrorTimeout                | fluctのサーバへの広告リクエストがタイムアウトした時に通知されます。|
-| -1001 | FSSRewardedVideoAdErrorInitializeFailed       | SDKの初期化が失敗した時に通知されます。|
-| -1002 | FSSRewardedVideoAdErrorLoadFailed             | 広告読み込みが失敗した時に通知されます。|
-| -1003 | FSSRewardedVideoAdErrorNotReady               | 広告再生をコールしたが広告再生の準備が完了していない時に通知されます。|
-| -1004 | FSSRewardedVideoAdErrorNoAds                  | 広告在庫がない場合に通知されます。|
-| -1005 | FSSRewardedVideoAdErrorBadRequest             | 広告リクエスト時に指定するグループID, ユニットIDが適切でない時に通知されます。|
-| -1006 | FSSRewardedVideoAdErrorPlayFailed             | 広告再生開始時に広告再生に失敗した時に通知されます。|
-| -1007 | FSSRewardedVideoAdErrorWrongConfiguration     | FluctSDK-info.plistで全てのアドネットワークが広告配信停止設定になっているか、広告枠の設定に問題があり広告配信出来ない時に通知されます。|
-| -1008 | FSSRewardedVideoAdErrorNotConnectedToInternet | 広告リクエスト時にインターネットに接続されていなかった場合に通知されます。|
-| -1    | Unknown                                       | 上記以外のエラー時に通知されます。|
+| enum  | enum string                                   | 詳細情報                                                                                                                                |
+| :---: | :-------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| -1000 | FSSRewardedVideoAdErrorTimeout                | fluctのサーバへの広告リクエストがタイムアウトした時に通知されます。                                                                     |
+| -1001 | FSSRewardedVideoAdErrorInitializeFailed       | SDKの初期化が失敗した時に通知されます。                                                                                                 |
+| -1002 | FSSRewardedVideoAdErrorLoadFailed             | 広告読み込みが失敗した時に通知されます。                                                                                                |
+| -1003 | FSSRewardedVideoAdErrorNotReady               | 広告再生をコールしたが広告再生の準備が完了していない時に通知されます。                                                                  |
+| -1004 | FSSRewardedVideoAdErrorNoAds                  | 広告在庫がない場合に通知されます。                                                                                                      |
+| -1005 | FSSRewardedVideoAdErrorBadRequest             | 広告リクエスト時に指定するグループID, ユニットIDが適切でない時に通知されます。                                                          |
+| -1006 | FSSRewardedVideoAdErrorPlayFailed             | 広告再生開始時に広告再生に失敗した時に通知されます。                                                                                    |
+| -1007 | FSSRewardedVideoAdErrorWrongConfiguration     | FluctSDK-info.plistで全てのアドネットワークが広告配信停止設定になっているか、広告枠の設定に問題があり広告配信出来ない時に通知されます。 |
+| -1008 | FSSRewardedVideoAdErrorNotConnectedToInternet | 広告リクエスト時にインターネットに接続されていなかった場合に通知されます。                                                              |
+|  -1   | Unknown                                       | 上記以外のエラー時に通知されます。                                                                                                      |
 
 ## ターゲティングについて
 FluctSDKではユーザーの属性をターゲティングに利用することができます。
@@ -213,16 +212,16 @@ FluctSDKではユーザーの属性をターゲティングに利用すること
 FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
 targeting.gender = FSSGenderMale;
 
-[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
+[FSSRewardedVideo.sharedInstance loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 #### FSSGender
 
-| enum  | enum string                               | 詳細情報 |
-|:-----:|:------------------------------------------|:---------|
-| 0 | FSSGenderUnknown                | 不明
-| 1 | FSSGenderMale                | 男性
-| 2 | FSSGenderFemale                | 女性
+| enum  | enum string      | 詳細情報 |
+| :---: | :--------------- | :------- |
+|   0   | FSSGenderUnknown | 不明     |
+|   1   | FSSGenderMale    | 男性     |
+|   2   | FSSGenderFemale  | 女性     |
 
 ### 生年月日/年齢
 ```objc
@@ -237,7 +236,7 @@ components.month = 1;
 components.day = 1;
 targeting.birthday = [[[NSCalendar alloc] initWithCalendarIdentifier:NSCalendarIdentifierGregorian] dateFromComponents:components];
 
-[[FSSRewardedVideo sharedInstance] loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
+[FSSRewardedVideo.sharedInstance loadRewardedVideoWithGroupId:@"1000085420" unitId:@"1000127865" targeting:targeting];
 ```
 
 ## 配信オプションについて
@@ -250,59 +249,111 @@ FluctSDKでは動画リワード広告の配信において下記のオプショ
 
 ### 配信オプションの設定方法
 
-* GitHubのFluctSDK-iOSリポジトリから [FluctSDK-info.plist]() をダウンロードして下さい
-* ダウンロードしたFluctSDK-info.plistは `Copy Bundle Resources` に追加してください
+広告取得を行う前に以下の設定を行うことで配信オプションを設定することができます。
 
-<div align="center">
-<img src="img/RewardedVideo/copy-bundle-resources.png" />
-</div>
+```objc
+// 1. 全てのアドネットワークが配信可・デバッグ/テストモードがOFFのデフォルト設定を取得する
+FSSRewardedVideoSetting *setting = FSSRewardedVideoSetting.defaultSetting;
+
+// 2. 配信不可のアドネットワーク、デバッグ/テストモードの設定を変更する
+setting.activation.adCorsaActivated = NO;
+setting.activation.nendActivated = NO;
+setting.activation.tapjoyActivated = NO;
+setting.testMode = YES;
+setting.debugMode = YES;
+
+// 3. `FSSRewardedVideo.sharedInstance`の`setting`プロパティにセットする
+FSSRewardedVideo.sharedInstance.setting = setting;
+```
 
 ## テストモードについて
 
-テストモードをONにすることで、テスト広告を表示確認することが出来ます
-
-### 設定方法
-
-`FluctSDK-info.plist` の `TestMode` を`YES` にすることでテストモードがONになります<br>
+`FSSRewardedVideoSetting` の `testMode` を `YES` にすることでテストモードがONになり、テスト広告を表示確認することが出来ます。
 （本番リリース時にはテストモードをOFFに設定してください）
 
 ## デバッグモードについて
 
-デバッグモードをONにすることで、詳細なログを出力することが出来ます
-
-### 設定方法
-
-`FluctSDK-info.plist` の `DebugMode` を`YES` にすることでデバッグモードがONになります<br>
+`FSSRewardedVideoSetting` の `debugMode` を `YES` にすることでデバッグモードがONになり、詳細なログを出力することが出来ます。
 （本番リリース時にはデバッグモードをOFFに設定してください）
 
 ### テストモード / デバッグモード対応アドネットワーク
 
 | アドネットワーク | テストモード | デバッグモード |
-|:----------------:|:------------:|:--------------:|
-| AppLovin         | ◯           | -              |
-| Maio             | ◯           | -              |
-| nend             | -            | -              |
-| Unity Ads        | ◯           | ◯             |
-| Tapjoy           | -            | ◯             |
-| AdColony         | ◯           | ◯             |
-| AdCorsa          | -           | -             |
+| :--------------: | :----------: | :------------: |
+|     AppLovin     |      ◯       |       -        |
+|       Maio       |      ◯       |       -        |
+|       nend       |      -       |       -        |
+|    Unity Ads     |      ◯       |       ◯        |
+|      Tapjoy      |      -       |       ◯        |
+|     AdColony     |      ◯       |       ◯        |
+|     AdCorsa      |      -       |       -        |
 
 ## アドネットワークの選択的配信について
 
-動画リワード広告を配信するアドネットワークを制限することが出来ます
+動画リワード広告を配信するアドネットワークを制限することが出来ます。
 
 ### 設定方法
 
-`FluctSDK-info.plist` の `ActiveAdnetworks` にあるアドネットワークを `NO` にすることで、 `NO` に設定されたアドネットワークからは配信されないようになります。全てのアドネットワークが `NO` に設定されている場合は広告表示不可となり、`rewardedVideoDidFailToLoadForGroupID` コールバックメソッドが通知され、errorには `WrongConfiguration` が返ってきます
+`FSSRewardedVideoSetting` の `activation` プロパティにある各アドネットワークの設定値を `NO` に設定することで、そのアドネットワークから広告が配信されないようになります。
 
-## FluctSDK-info.plistの設定例
+```objc
+// AdColonyを配信不可にする
+setting.activation.adColonyActivated = NO;
+
+// AppLovinを配信不可にする
+setting.activation.appLovinActivated = NO;
+
+// fluctを配信不可にする
+setting.activation.fluctActivated = NO;
+
+// maioを配信不可にする
+setting.activation.maioActivated = NO;
+
+// nendを配信不可にする
+setting.activation.nendActivated = NO;
+
+// tapjoyを配信不可にする
+setting.activation.tapjoyActivated = NO;
+
+// UnityAdsを配信不可にする
+setting.activation.unityAdsActivated = NO;
+```
+
+## `FSSRewardedVideoSetting` の設定例
 
 * テストモードON
 * デバッグモードOFF
 * UnityAdsのみ配信する
 
-上記設定を反映させるには`FluctSDK-info.plist`を下記のように設定します
+```objc
+FSSRewardedVideoSetting *setting = FSSRewardedVideoSetting.defaultSetting;
 
-<div align="center">
-<img src="img/RewardedVideo/FluctSDK-info-plist-example.png" />
-</div>
+// AdColonyを配信不可にする
+setting.activation.adColonyActivated = NO;
+
+// AppLovinを配信不可にする
+setting.activation.appLovinActivated = NO;
+
+// fluctを配信不可にする
+setting.activation.fluctActivated = NO;
+
+// maioを配信不可にする
+setting.activation.maioActivated = NO;
+
+// nendを配信不可にする
+setting.activation.nendActivated = NO;
+
+// tapjoyを配信不可にする
+setting.activation.tapjoyActivated = NO;
+
+// UnityAdsを配信可にする
+setting.activation.unityAdsActivated = YES;
+
+// テストモードをON
+setting.testMode = YES;
+
+// デバッグモードをOFF
+setting.debugMode = NO;
+
+FSSRewardedVideo.sharedInstance.setting = setting;
+```
