@@ -14,6 +14,7 @@
 * Tapjoy
 * AdColony
 * AdCorsa
+* Mintegral
 
 ## SDKのインストール手順
 
@@ -287,6 +288,7 @@ FSSRewardedVideo.sharedInstance.setting = setting;
 |      Tapjoy      |      -       |       ◯        |
 |     AdColony     |      ◯       |       ◯        |
 |     AdCorsa      |      -       |       -        |
+|     Mintegral    |      -       |       -        |
 
 ## アドネットワークの選択的配信について
 
@@ -317,6 +319,12 @@ setting.activation.tapjoyActivated = NO;
 
 // UnityAdsを配信不可にする
 setting.activation.unityAdsActivated = NO;
+
+// AdCorsaを配信不可にする
+setting.activation.adCorsaActivated = NO;
+
+// Mintegralを配信不可にする
+setting.activation.mintegralActivated = NO;
 ```
 
 ## `FSSRewardedVideoSetting` の設定例
@@ -348,6 +356,12 @@ setting.activation.tapjoyActivated = NO;
 
 // UnityAdsを配信可にする
 setting.activation.unityAdsActivated = YES;
+
+// AdCorsaを配信不可にする
+setting.activation.adCorsaActivated = NO;
+
+// Mintegralを配信不可にする
+setting.activation.mintegralActivated = NO;
 
 // テストモードをON
 setting.testMode = YES;
