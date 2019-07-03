@@ -39,6 +39,52 @@ pod 'GoogleMobileAdsMediationFluct'
 
 ダウンロードしたカスタムイベントクラスをXcodeのプロジェクトナビゲータにドラッグ＆ドロップします
 
+### AdMobのメディエーショングループのカスタムイベントでFluctSDKを使用する際の設定する内容
+
+#### 動画リワードの場合
+
+eCPMの値は弊社担当営業より指定された数字を入力ください
+
+| 項目 | 入力内容 |
+|:-----|:----- |
+| Class Name | GADMediationAdapterFluct |
+| Parameter | `GroupID`,`UnitID` |
+
+`GroupID`と`UnitID`は弊社担当営業にお問い合わせください
+
+```
+GroupID: 1000085420
+UnitID: 1000127865
+```
+
+の場合
+
+`1000085420,1000127865`
+
+と`Parameter`に入力してください
+
+#### 動画インタースティシャル
+
+eCPMの値は弊社担当営業より指定された数字を入力ください
+
+| 項目 | 入力内容 |
+|:-----|:----- |
+| Class Name | GADVideoInterstitialAdapterFluct |
+| Parameter | `GroupID`,`UnitID` |
+
+`GroupID`と`UnitID`は弊社担当営業にお問い合わせください
+
+```
+GroupID: 1000104107
+UnitID: 1000160561
+```
+
+の場合
+
+`1000104107,1000160561`
+
+と`Parameter`に入力してください
+
 ### 実装方法
 
 #### 動画リワード
