@@ -18,7 +18,14 @@
 
 ### 依存フレームワーク
 
-依存フレームワークについては[こちら](../blob/master/FluctSDK/FluctSDK.framework/Modules/module.modulemap)を参照してください
+- AdSupport
+- AVFoundation
+- CoreMedia
+- CoreTelephony
+- SystemConfiguration
+- StoreKit
+- WebKit
+- libxml2
 
 ### 広告表示に必要なIDについて
 弊社システムではアプリの広告枠を表すIDとして「メディアID」, 「グループID + ユニットID」<br>
