@@ -1,5 +1,11 @@
 ## Google-Mobile-Ads-SDKのカスタムイベントクラスの導入方法
 
+### 実装サンプル
+
+本記事における実装内容のサンプルは、下記リポジトリを参照してください。
+
+- https://github.com/voyagegroup/GMA-Mediation-FluctSDK-iOS
+
 ### FluctSDKのインストール
 
 [SDKの導入方法](SDKの導入方法)を参照してください
