@@ -105,6 +105,88 @@ GoogleMobileAdsのSDKの動画リワードの実装方法は下記のリンク�
 
 [Rewarded Ads: Publishers Get Started | Mobile Ads SDK for iOS | Google Developers](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-video?hl=JA)
 
+#### 配信オプションの設定
+
+FluctSDKの[動画リワード広告実装#配信オプションの設定](動画リワード広告実装#配信オプションの設定)の機能をGoogleMobileAdsSDKから使用できます。
+
+##### AdMobの場合
+
+<details open>
+	<summary>Swift</summary>
+
+```swift
+let setting = FSSRewardedVideoSetting.defaultSetting
+setting.debugMode = true
+// UnityAdsとMaioを配信しない場合のサンプル
+// 配信テストの用途でご使用ください
+setting.activation.unityAdsActivated = false
+setting.activation.maioActivated = false
+let extra = GADMAdapterFluctExtras()
+extra.setting = setting
+let request = GADRequest()
+request.register(extra)
+```
+
+</details>
+
+<details>
+	<summary>Objective-C</summary>
+
+```objc
+FSSRewardedVideoSetting *setting = [FSSRewardedVideoSetting defaultSetting];
+setting.debugMode = YES;
+// UnityAdsとMaioを配信しない場合のサンプル
+// 配信テストの用途でご使用ください
+setting.activation.unityAdsActivated = NO;
+setting.activation.maioActivated = NO;
+GADMAdapterFluctExtras *extras = [GADMAdapterFluctExtras new];
+extras.setting = setting;
+GADRequest *request = [GADRequest request];
+[request registerAdNetworkExtras:extras];
+```
+
+</details>
+
+##### GAMの場合
+
+<details open>
+	<summary>Swift</summary>
+
+```swift
+let setting = FSSRewardedVideoSetting.defaultSetting
+setting.debugMode = true
+// UnityAdsとMaioを配信しない場合のサンプル
+// 配信テストの用途でご使用ください
+setting.activation.unityAdsActivated = false
+setting.activation.maioActivated = false
+let extra = GADMAdapterFluctExtras()
+extra.setting = setting
+let request = DFPRequest()
+request.register(extra)
+```
+
+</details>
+
+<details>
+	<summary>Objective-C</summary>
+
+```objc
+FSSRewardedVideoSetting *setting = [FSSRewardedVideoSetting defaultSetting];
+// UnityAdsとMaioを配信しない場合のサンプル
+// 配信テストの用途でご使用ください
+setting.debugMode = YES;
+setting.activation.unityAdsActivated = NO;
+setting.activation.maioActivated = NO;
+GADMAdapterFluctExtras *extras = [GADMAdapterFluctExtras new];
+extras.setting = setting;
+DFPRequest *request = [DFPRequest request];
+[request registerAdNetworkExtras:extras];
+```
+
+</details>
+
+その他のオプションについては[動画リワード広告実装#配信オプションの設定](動画リワード広告実装#配信オプションの設定)を参照ください
+
 #### 動画インタースティシャル
 
 GoogleMobileAdsのSDKのインタースティシャルの実装方法は下記のリンクを参照ください
