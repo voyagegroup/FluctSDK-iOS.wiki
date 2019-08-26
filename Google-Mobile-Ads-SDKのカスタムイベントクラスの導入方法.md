@@ -115,14 +115,17 @@ FluctSDKの[動画リワード広告実装#配信オプションの設定](動�
 	<summary>Swift</summary>
 
 ```swift
-let setting = FSSRewardedVideoSetting.defaultSetting
-setting.debugMode = true
+let setting = FSSRewardedVideoSetting.default
+setting.isDebugMode = true
 // UnityAdsとMaioを配信しない場合のサンプル
 // 配信テストの用途でご使用ください
-setting.activation.unityAdsActivated = false
-setting.activation.maioActivated = false
+setting.activation.isUnityAdsActivated = false
+setting.activation.isMaioActivated = false
+let targeting = FSSAdRequestTargeting()
+targeting.age = 30
 let extra = GADMAdapterFluctExtras()
 extra.setting = setting
+extra.targeting = targeting
 let request = GADRequest()
 request.register(extra)
 ```
@@ -139,8 +142,11 @@ setting.debugMode = YES;
 // 配信テストの用途でご使用ください
 setting.activation.unityAdsActivated = NO;
 setting.activation.maioActivated = NO;
+FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
+targeting.age = 30;
 GADMAdapterFluctExtras *extras = [GADMAdapterFluctExtras new];
 extras.setting = setting;
+extras.targeting = targeting;
 GADRequest *request = [GADRequest request];
 [request registerAdNetworkExtras:extras];
 ```
@@ -153,14 +159,17 @@ GADRequest *request = [GADRequest request];
 	<summary>Swift</summary>
 
 ```swift
-let setting = FSSRewardedVideoSetting.defaultSetting
-setting.debugMode = true
+let setting = FSSRewardedVideoSetting.default
+setting.isDebugMode = true
 // UnityAdsとMaioを配信しない場合のサンプル
 // 配信テストの用途でご使用ください
-setting.activation.unityAdsActivated = false
-setting.activation.maioActivated = false
+setting.activation.isUnityAdsActivated = false
+setting.activation.isMaioActivated = false
+let targeting = FSSAdRequestTargeting()
+targeting.age = 30
 let extra = GADMAdapterFluctExtras()
 extra.setting = setting
+extra.targeting = targeting
 let request = DFPRequest()
 request.register(extra)
 ```
@@ -172,13 +181,16 @@ request.register(extra)
 
 ```objc
 FSSRewardedVideoSetting *setting = [FSSRewardedVideoSetting defaultSetting];
+setting.debugMode = YES;
 // UnityAdsとMaioを配信しない場合のサンプル
 // 配信テストの用途でご使用ください
-setting.debugMode = YES;
 setting.activation.unityAdsActivated = NO;
 setting.activation.maioActivated = NO;
+FSSAdRequestTargeting *targeting = [FSSAdRequestTargeting new];
+targeting.age = 30;
 GADMAdapterFluctExtras *extras = [GADMAdapterFluctExtras new];
 extras.setting = setting;
+extras.targeting = targeting;
 DFPRequest *request = [DFPRequest request];
 [request registerAdNetworkExtras:extras];
 ```
