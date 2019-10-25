@@ -5,10 +5,6 @@
 * 対象OS
   * iOS8.1以上
 
-Xcode10系で開発する場合は、v5.10.4以下をご利用ください。 
-
-(Xcode10系でv5.11.0以上を利用すると[こちら](https://forums.developer.apple.com/thread/123003)のエラーが発生します)
-
 ### パッケージ内容
 ```
 ├── FluctSDK
