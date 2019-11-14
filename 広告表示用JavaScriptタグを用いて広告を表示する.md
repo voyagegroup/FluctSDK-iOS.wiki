@@ -1,13 +1,10 @@
-# 広告表示用JavaScriptタグを用いた広告実装
-
 fluctの広告タグをWebViewにロードして配信する際におけるターゲティングパラメータの連携方法について說明します。
 この方法での広告実装の場合は、FluctSDK-iOSを導入する必要はありません。
 
 ## 概要
 
 fluctの管理画面で作成した `fluct広告表示用JavaScriptタグ` （以下 `fluct広告タグ` ）をWebView内の広告を表示したい箇所に配置することによって、
-JavaScriptを用いた広告の表示を行うことができます。  
-この広告配信方法では広告効果を高めるためにターゲティングパラメータをfluct広告タグに付与する実装をしていただく必要があります。
+JavaScriptを用いた広告の表示を行うことができます。この広告配信方法では広告効果を高めるためにターゲティングパラメータをfluct広告タグに付与する実装をしていただく必要があります。
 
 実装のサンプル： [SampleApp](https://github.com/voyagegroup/FluctSDK-iOS/tree/master/SampleApp/Swift/Javascript) （Swiftのみ）
 
