@@ -1,7 +1,7 @@
 ## 動画リワード広告の表示
 
 ### 広告の表示
-[Google Ad Managerのガイド](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-video?hl=JA)を参照してください。
+[Google Ad Managerのガイド](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-ads)を参照してください。
 
 ### 配信オプションの設定
 FluctSDKの[動画リワード広告を表示する#配信オプションの設定方法](動画リワード広告を表示する#配信オプションの設定方法)の機能をGoogleMobileAdsSDKから使用できます。
@@ -56,9 +56,7 @@ DFPRequest *request = [DFPRequest request];
 ```
 <Google> Cannot find an ad network adapter with the name(s): GADMediationAdapterFluct. Remember to link all required ad network adapters and SDKs, and set -ObjC in the 'Other Linker Flags' setting of your build target.
 ```
-
-- `GoogleMobileAdsMediationFluct`は[動画リワードの新しいAPI（Beta版）](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-ads)にも対応しています。
-
+- `GoogleMobileAdsMediationFluct`は動画リワードの[従来のAPI](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-video)にも対応しています。
 
 ## 動画インタースティシャル広告の表示
 

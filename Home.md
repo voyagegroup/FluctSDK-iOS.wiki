@@ -8,6 +8,16 @@
 1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
 2. [バナー広告を表示する](バナー広告を表示する)
 
+## AdMobからFluctSDKをメディエーションするバナー広告
+1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
+2. [AdMobのSDKとアダプターを追加する](AdMobのSDKとアダプターを追加する)
+3. [AdMobからバナー広告を表示する](AdMobからバナー広告を表示する)
+
+## Google AdManagerからFluctSDKをメディエーションするバナー広告
+1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
+2. [Google AdManagerのSDKとアダプターを追加する](Google-AdManagerのSDKとアダプターを追加する)
+3. [Google AdManagerからバナー広告を表示する](Google-AdManagerからバナー広告を表示する)
+
 ## 動画リワード広告
 1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
 2. [動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する](動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する)

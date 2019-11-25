@@ -23,7 +23,7 @@ UnitID: 1000127865
 と`Parameter`に入力してください
 
 ### 広告の表示
-[AdMobのガイド](https://developers.google.com/admob/ios/rewarded-video?hl=ja)を参照してください。
+[AdMobのガイド](https://developers.google.com/admob/ios/rewarded-ads?hl=ja)を参照してください。
 
 ### 配信オプションの設定
 FluctSDKの[動画リワード広告を表示する#配信オプションの設定方法](動画リワード広告を表示する#配信オプションの設定方法)の機能をGoogleMobileAdsSDKから使用できます。
@@ -79,7 +79,7 @@ GADRequest *request = [GADRequest request];
 <Google> Cannot find an ad network adapter with the name(s): GADMediationAdapterFluct. Remember to link all required ad network adapters and SDKs, and set -ObjC in the 'Other Linker Flags' setting of your build target.
 ```
 
-- `GoogleMobileAdsMediationFluct`は動画リワードの[新しいAPI（Beta版）](https://developers.google.com/admob/ios/rewarded-ads?hl=ja)にも対応しています。
+- `GoogleMobileAdsMediationFluct`は動画リワードの[従来のAPI](https://developers.google.com/admob/ios/rewarded-video?hl=ja)にも対応しています。
 
 ## 動画インタースティシャル広告の表示
 
