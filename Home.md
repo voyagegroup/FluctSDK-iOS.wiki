@@ -18,6 +18,12 @@
 2. [Google AdManagerのSDKとアダプターを追加する](Google-AdManagerのSDKとアダプターを追加する)
 3. [Google AdManagerからバナー広告を表示する](Google-AdManagerからバナー広告を表示する)
 
+## MoPubからFluctSDKをメディエーションするバナー広告
+1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
+2. [MoPubのNetworkにfluctを追加する方法](MoPubのNetworkにfluctを追加する方法)
+3. [MoPubのSDKとアダプターを追加する](MoPubのSDKとアダプターを追加する)
+4. [MoPubからバナー広告を表示する](MoPubからバナー広告を表示する)
+
 ## 動画リワード広告
 1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
 2. [動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する](動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する)
@@ -34,6 +40,13 @@
 2. [動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する](動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する)
 3. [Google AdManagerのSDKとアダプターを追加する](Google-AdManagerのSDKとアダプターを追加する)
 4. [Google AdManagerから動画リワード広告と動画インタースティシャル広告を表示する](Google-AdManagerから動画リワード広告と動画インタースティシャル広告を表示する)
+
+## MoPubからFluctSDKをメディエーションする動画リワード広告/動画インタースティシャル広告
+1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
+2. [動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する](動画リワード広告のアダプターとメディエーションするアドネットワークSDKを追加する)
+3. [MoPubのNetworkにfluctを追加する方法](MoPubのNetworkにfluctを追加する方法)
+4. [MoPubのSDKとアダプターを追加する](MoPubのSDKとアダプターを追加する)
+5. [MoPubから動画リワードと動画インステを表示する](MoPubから動画リワードと動画インステを表示する)
 
 ## ネイティブ広告
 1. [アプリにFluctSDKを追加する](アプリにFluctSDKを追加する)
