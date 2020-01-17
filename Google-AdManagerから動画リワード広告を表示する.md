@@ -57,14 +57,3 @@ DFPRequest *request = [DFPRequest request];
 <Google> Cannot find an ad network adapter with the name(s): GADMediationAdapterFluct. Remember to link all required ad network adapters and SDKs, and set -ObjC in the 'Other Linker Flags' setting of your build target.
 ```
 - `GoogleMobileAdsMediationFluct`は動画リワードの[従来のAPI](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/rewarded-video)にも対応しています。
-
-## 動画インタースティシャル広告の表示
-
-### 広告の表示
-[Google AdManagerのガイド](https://developers.google.com/ad-manager/mobile-ads-sdk/ios/interstitial?hl=ja)を参照してください。
-
-### 注意事項
-- 以下のログが出力されている場合`GoogleMobileAdsMediationFluct`のファイルをターゲットに追加されていないので確認してください。
-```
-<Google> Cannot find Custom Event class named GADVideoInterstitialAdapterFluct.
-```
